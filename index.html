@@ -188,7 +188,7 @@ const TX={
   vai_box:r=>`<b>➜ Goes to ${r}.</b> By the organization, this tool belongs to another repository and has not been moved yet.`,
   o_que_faz:"What it does",sem_desc:"No description in the repository.",onde_usada:"Where it was used or tested",status:"Status",arquivo:"File",desde:"In the mirror since",
   inventario_inicial:"the first inventory",tema_claro:"Switch to light mode",tema_escuro:"Switch to dark mode",historico:"History",de:"from",para:"to",
-  tipos:{"comando":"command","ferramenta":"tool","ferramenta MCP":"MCP tool","fluxo de trabalho":"workflow","referencia":"reference","regra iLogic":"iLogic rule","servidor MCP":"MCP server"}}
+  tipos:{"calculadora":"calculator","comando":"command","ferramenta":"tool","ferramenta MCP":"MCP tool","fluxo de trabalho":"workflow","referencia":"reference","regra iLogic":"iLogic rule","servidor MCP":"MCP server"}}
 };
 const tr=(k,...a)=>{const v=(TX[LANG]||TX.pt)[k]??TX.pt[k];return typeof v==="function"?v(...a):v};
 const L=(o,f)=>(o&&LANG==="en"&&o[f+"_en"])||(o?o[f]:"")||"";
