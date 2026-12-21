@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M&amp;R Documentation</title>
-<meta name="claude:search" content="Central de ajuda das ferramentas de IA da M&R: árvore lateral com áreas, subáreas, ramos e ferramentas que abre e fecha com mais e menos, e uma página para cada item com o que faz, status, onde está e histórico. Parece a ajuda online de um software, com busca no topo.">
+<meta name="claude:search" content="Central de ajuda das ferramentas de IA da M&R: árvore lateral com áreas, ambientes, ramos e ferramentas que abre e fecha com mais e menos, e uma página para cada item com o que faz, status, onde está e histórico. Parece a ajuda online de um software, com busca no topo.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <script>try{const t=localStorage.getItem("mr-doc-tema");if(t)document.documentElement.dataset.theme=t}catch(x){}</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1412);--side:light-dark(#fafbfb,#141a17);--ink:light-dark(#1b1f23,#e6ece8);--mute:light-dark(#5f6670,#9aa7a0);--line:light-dark(#e3e6e8,#26302b);--link:light-dark(#0b63c4,#7fb4ff);--g:#00a862;--top:#111;--hover:light-dark(#eef3f1,#1c2622);--sel:light-dark(#e2f5ea,#16301f);--warn:light-dark(#9a4a00,#f5a524);--warnbg:light-dark(#fff4e5,#2b1f0d);--h2:light-dark(#b85c00,#f0a050)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111315);--side:light-dark(#fafafa,#17191c);--ink:light-dark(#1d2024,#e8eaed);--mute:light-dark(#5f6670,#a0a6ad);--line:light-dark(#e4e6e9,#2a2e33);--link:light-dark(#0b63c4,#7fb4ff);--g:#f07f1c;--gt:#1f1000;--top:#141619;--hover:light-dark(#f2f3f5,#1e2125);--sel:light-dark(#fdeedd,#33240f);--warn:light-dark(#b42318,#f97066);--warnbg:light-dark(#fef3f2,#2d1414);--h2:light-dark(#2b3a4e,#c9d3df)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,"Segoe 
 a{color:var(--link)}
 header{background:var(--top);color:#fff;display:flex;align-items:center;gap:16px;padding:10px max(2vw,16px);border-bottom:3px solid var(--g);flex:none}
 header .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;white-space:nowrap;color:#fff;text-decoration:none}
-header .logo i{display:grid;place-items:center;width:34px;height:30px;border-radius:5px;background:var(--g);color:#04130b;font-style:normal;font-size:13px}
+header .logo i{display:grid;place-items:center;width:34px;height:30px;border-radius:5px;background:var(--g);color:var(--gt);font-style:normal;font-size:13px}
 header .sp{flex:1}
 #q{font:15px Inter,sans-serif;width:min(360px,100%);padding:8px 12px;border:0;border-radius:4px;background:#fff;color:#111}
 #menu{display:none;background:none;border:1px solid #555;color:#fff;border-radius:4px;padding:6px 10px;font:14px Inter,sans-serif;min-height:36px}
@@ -57,7 +57,7 @@ a.chip{color:var(--link)}
 .li p{grid-column:1/-1;margin:0;font-size:14px;color:var(--mute)}
 .li .st{font-size:13px;white-space:nowrap}
 .box{border-left:4px solid var(--warn);background:var(--warnbg);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
-.btn{display:inline-block;background:var(--g);color:#04130b;font-weight:600;text-decoration:none;padding:9px 16px;border-radius:4px;margin-top:6px}
+.btn{display:inline-block;background:var(--g);color:var(--gt);font-weight:600;text-decoration:none;padding:9px 16px;border-radius:4px;margin-top:6px}
 dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 16px;margin:0}
 dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
 code{font-size:13px;background:var(--hover);padding:1px 5px;border-radius:3px}
@@ -75,11 +75,11 @@ code{font-size:13px;background:var(--hover);padding:1px 5px;border-radius:3px}
 #gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:24px}
 #gate[hidden]{display:none}
 #gate form{width:min(420px,100%);border:1px solid var(--line);border-radius:10px;padding:28px;background:var(--side)}
-#gate .logo{display:inline-grid;place-items:center;width:46px;height:40px;border-radius:6px;background:var(--g);color:#04130b;font-weight:700;margin-bottom:14px}
+#gate .logo{display:inline-grid;place-items:center;width:46px;height:40px;border-radius:6px;background:var(--g);color:var(--gt);font-weight:700;margin-bottom:14px}
 #gate h1{font-size:24px;margin:0 0 6px}
 #gate p{color:var(--mute);margin:0 0 16px;font-size:14px}
 #gate input{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-#gate button{margin-top:12px;width:100%;min-height:44px;border:0;border-radius:6px;background:var(--g);color:#04130b;font:600 16px Inter,sans-serif;cursor:pointer}
+#gate button{margin-top:12px;width:100%;min-height:44px;border:0;border-radius:6px;background:var(--g);color:var(--gt);font:600 16px Inter,sans-serif;cursor:pointer}
 #gate button[disabled]{opacity:.6;cursor:wait}
 #gate .msg{min-height:20px;margin-top:10px;font-size:14px;color:var(--warn)}
 header .hdr{color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:6px 10px;border:1px solid #555;border-radius:4px;white-space:nowrap}
@@ -92,12 +92,12 @@ header .hdr:hover{border-color:var(--g)}
 .nv details summary{cursor:pointer;color:var(--mute);font-size:13px}
 .nv pre{white-space:pre-wrap;font:13px/1.5 Inter,"Segoe UI",sans-serif;margin:6px 0 0;color:var(--ink)}
 .fl{border:1px solid var(--line);background:var(--side);color:var(--ink);border-radius:99px;padding:4px 12px;font:13px Inter,sans-serif;cursor:pointer;min-height:32px}
-.fl.on{background:var(--g);border-color:var(--g);color:#04130b;font-weight:600}
+.fl.on{background:var(--g);border-color:var(--g);color:var(--gt);font-weight:600}
 h2.dt{font-size:15px;color:var(--mute);margin:22px 0 4px}
 .modo{display:flex;gap:4px;margin:0 4px 12px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .modo span{font-size:12px;color:var(--mute);align-self:center;padding:0 6px 0 4px;white-space:nowrap}
 .modo button{flex:1;border:0;background:none;color:var(--ink);font:600 13px Inter,sans-serif;padding:6px 8px;border-radius:6px;cursor:pointer;min-height:32px}
-.modo button.on{background:var(--g);color:#04130b}
+.modo button.on{background:var(--g);color:var(--gt)}
 .rt{display:inline-block;font-size:11px;font-weight:600;line-height:1.5;padding:0 7px;border-radius:99px;border:1px solid var(--c);color:var(--c);margin-left:6px;vertical-align:1px;white-space:nowrap}
 .rt.cheio{background:var(--c);color:#fff}
 .lb .rp-ic{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-2px}
@@ -107,13 +107,20 @@ h2.grp{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink);m
 h2.grp a{color:inherit}
 .bar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin-top:8px;background:var(--line)}
 .bar i{display:block;height:100%;background:var(--c)}
+.opt{display:flex;align-items:center;gap:8px;margin:-4px 8px 12px;font-size:13px;color:var(--mute);cursor:pointer;user-select:none}
+.opt input{accent-color:var(--g);width:16px;height:16px;margin:0;cursor:pointer}
+.opt[hidden]{display:none}
+.sh{color:var(--link);margin-left:6px;vertical-align:-2px;flex:none}
+.kick{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 2px}
+.resumo{font-size:16px;margin:0 0 6px;max-width:72ch}
+ul.tem{margin:6px 0 4px;padding-left:20px}ul.tem li{margin:3px 0}
 .mock{background:#7a3cff;color:#fff;text-align:center;font:600 13px Inter,sans-serif;padding:5px 10px;flex:none}
 .lang{display:flex;border:1px solid #555;border-radius:6px;overflow:hidden;flex:none}
 .lang button{background:none;border:0;color:#cfd6d2;font:600 13px Inter,sans-serif;padding:6px 10px;cursor:pointer;min-height:34px}
-.lang button.on{background:var(--g);color:#04130b}
+.lang button.on{background:var(--g);color:var(--gt)}
 #gate .lang{position:absolute;top:16px;right:16px;border-color:var(--line)}
 #gate .lang button{color:var(--ink)}
-#gate .lang button.on{color:#04130b}
+#gate .lang button.on{color:var(--gt)}
 .tema{flex:none;background:none;border:1px solid #555;color:#fff;border-radius:6px;min-width:38px;min-height:34px;font:16px/1 Inter,sans-serif;cursor:pointer}
 .tema:hover{border-color:var(--g)}
 #gate .tema{position:absolute;top:16px;right:110px;color:var(--ink);border-color:var(--line)}
@@ -141,7 +148,7 @@ h2.grp a{color:inherit}
  <div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="pt" title="Português">PT</button><button data-lang="en" title="English">EN</button></div>
 </header>
 <div class="wrap">
- <nav aria-label="Árvore da organização"><div class="modo" role="group" aria-label="Agrupar a árvore"><span data-i="agrupar">Agrupar por</span><button data-modo="ramo" data-i="ramo">Ramo</button><button data-modo="repo" data-i="repositorio">Repositório</button></div><ul class="tree" id="tree"></ul></nav>
+ <nav aria-label="Árvore da organização"><div class="modo" role="group" aria-label="Agrupar a árvore"><span data-i="agrupar">Agrupar por</span><button data-modo="ramo" data-i="ramo">Ramo</button><button data-modo="repo" data-i="repositorio">Repositório</button></div><label class="opt" id="optTags"><input type="checkbox" id="verTags"><span data-i="ver_repo">Mostrar o repositório</span></label><ul class="tree" id="tree"></ul></nav>
  <main id="main"><div class="page" id="page"></div></main>
 </div>
 <script>
@@ -163,12 +170,15 @@ const TX={
   ver_novidades:n=>`Ver todas as novidades (${n})`,sem_commits:"Sem commits recentes.",mud_espelho:"Mudanças recentes no espelho",e_mais:n=>`… e mais ${n}`,sem_mud:"Sem mudanças.",legenda:"Legenda",
   lead_nov:"Os últimos commits de cada repositório (últimos 90 dias, sem merges) e as mudanças registradas no espelho. Clique no título para abrir o commit no GitHub.",
   todos:"Todos",sem_periodo:"Sem commits no período.",hist_espelho:"Histórico do espelho",donos:"Donos",mesmos_dir:"(mesmos direitos)",regra_area:"Regra da área",
-  para_onde:"Para onde vai o pedido",ramos:"Ramos",nenhuma:"Nenhuma ferramenta ainda.",abrir_gh:"Abrir no GitHub",ultimo_commit:"último commit lido",nov_repo:"Novidades deste repositório",
-  repo_de:(a,n)=>`Repositório de <b>${a}</b>. ${n} ${n===1?"ferramenta":"ferramentas"}, por ramo.`,
+  para_onde:"Ambientes: para onde vai o pedido",ramos:"Ramos",nenhuma:"Nenhuma ferramenta ainda.",abrir_gh:"Abrir no GitHub",ultimo_commit:"último commit lido",nov_repo:"Novidades deste repositório",
+  repo_de:(a,n)=>`Repositório de <b>${a}</b>. ${n} ${n===1?"ferramenta":"ferramentas"}.`,
   lead_sem:"Ferramentas novas que ainda não foram classificadas em <code>classificacao.json</code>.",
   vai_box:r=>`<b>➜ Vai para ${r}.</b> Pela organização, esta ferramenta pertence a outro repositório e ainda não foi movida.`,
   o_que_faz:"O que faz",sem_desc:"Sem descrição no repositório.",onde_usada:"Onde foi usada ou testada",status:"Status",arquivo:"Arquivo",desde:"No espelho desde",
   inventario_inicial:"o inventário inicial",tema_claro:"Mudar para o modo claro",tema_escuro:"Mudar para o modo escuro",historico:"Histórico",de:"de",para:"para",
+  ambiente:"Ambiente",ambientes:"Ambientes",o_que_tem:"O que tem neste repositório",por_ramo:"Ferramentas por ramo",tipos_t:"Tipos",
+  resumo_t:"O que faz e para que serve",desc_repo:"Descrição no repositório",ferr_do:"Ferramenta do repositório",
+  ver_repo:"Mostrar o repositório",tambem_em:"Também em",compart:"Compartilhada: em mais de um ramo, ou de um repositório dividido entre ambientes",compart_ramo:"Compartilhada: está em mais de um ramo",compart_repo:r=>`Compartilhada: o repositório ${r} tem ferramentas em mais de um ambiente`,
   tipos:{}},
  en:{gate_p:"Type the access code you received.",gate_lb:"Access code",gate_btn:"Enter",menu:"Show the tree",logo:"Documentation · AI tools",
   novidades:"What's new",busca:"Type a keyword",sair:"Sign out",agrupar:"Group by",ramo:"Branch",repositorio:"Repository",
@@ -182,12 +192,15 @@ const TX={
   ver_novidades:n=>`See everything new (${n})`,sem_commits:"No recent commits.",mud_espelho:"Recent changes to the mirror",e_mais:n=>`… and ${n} more`,sem_mud:"No changes.",legenda:"Legend",
   lead_nov:"The latest commits of each repository (last 90 days, no merges) and the changes recorded in the mirror. Click a title to open the commit on GitHub.",
   todos:"All",sem_periodo:"No commits in the period.",hist_espelho:"Mirror history",donos:"Owners",mesmos_dir:"(same rights)",regra_area:"Area rule",
-  para_onde:"Where a request goes",ramos:"Branches",nenhuma:"No tools yet.",abrir_gh:"Open on GitHub",ultimo_commit:"last commit read",nov_repo:"What's new in this repository",
-  repo_de:(a,n)=>`Repository of <b>${a}</b>. ${n} ${n===1?"tool":"tools"}, by branch.`,
+  para_onde:"Environments: where a request goes",ramos:"Branches",nenhuma:"No tools yet.",abrir_gh:"Open on GitHub",ultimo_commit:"last commit read",nov_repo:"What's new in this repository",
+  repo_de:(a,n)=>`Repository of <b>${a}</b>. ${n} ${n===1?"tool":"tools"}.`,
   lead_sem:"New tools not yet classified in <code>classificacao.json</code>.",
   vai_box:r=>`<b>➜ Goes to ${r}.</b> By the organization, this tool belongs to another repository and has not been moved yet.`,
   o_que_faz:"What it does",sem_desc:"No description in the repository.",onde_usada:"Where it was used or tested",status:"Status",arquivo:"File",desde:"In the mirror since",
   inventario_inicial:"the first inventory",tema_claro:"Switch to light mode",tema_escuro:"Switch to dark mode",historico:"History",de:"from",para:"to",
+  ambiente:"Environment",ambientes:"Environments",o_que_tem:"What this repository holds",por_ramo:"Tools by branch",tipos_t:"Types",
+  resumo_t:"What it does and what it is for",desc_repo:"Description in the repository",ferr_do:"Tool from the repository",
+  ver_repo:"Show the repository",tambem_em:"Also in",compart:"Shared: in more than one branch, or from a repository split across environments",compart_ramo:"Shared: it is in more than one branch",compart_repo:r=>`Shared: the repository ${r} has tools in more than one environment`,
   tipos:{"calculadora":"calculator","comando":"command","ferramenta":"tool","ferramenta MCP":"MCP tool","fluxo de trabalho":"workflow","referencia":"reference","regra iLogic":"iLogic rule","servidor MCP":"MCP server"}}
 };
 const tr=(k,...a)=>{const v=(TX[LANG]||TX.pt)[k]??TX.pt[k];return typeof v==="function"?v(...a):v};
@@ -240,10 +253,26 @@ const tipo=t=>LANG==="en"?(tr("tipos")[t]||t):t;
 const dot=k=>{const c=C[k]||["#eee","#999"];return `<span class="dot" style="background:${c[0]};border-color:${c[1]}" title="${e(stName(k))}"></span>`};
 const repoOf=k=>D.repos.find(r=>r.chave===k)||{repo:k,url:"#"};
 
-const CORES=["#2f7de1","#9b51e0","#e0751f","#16917c","#d1495b","#6c8a00","#b5527a","#4f6bd8"];
+const CORES=["#2f7de1","#9b51e0","#16917c","#d1495b","#5b6b7f","#6c8a00","#b5527a","#4f6bd8","#0a8fb0","#3d8b3d","#8a5a2b","#d35fb7"];
 const corRepo=k=>{const i=D.repos.findIndex(r=>r.chave===k);return CORES[(i<0?0:i)%CORES.length]};
 const tagRepo=(k,cheio)=>`<span class="rt${cheio?" cheio":""}" style="--c:${corRepo(k)}">${e(repoOf(k).repo)}</span>`;
 const reposDaSub=s=>(s.repositorios||[]).map(r=>r.chave);
+const ambDo=k=>D.areas.flatMap(a=>(a.subareas||[]).filter(s=>reposDaSub(s).includes(k)).map(s=>({a,s,id:"s-"+slug(a.id+"-"+s.id)})));
+const resumoDe=i=>L(i,"resumo")||i.desc||"";
+const ramosDe=i=>[i.ramo,...(i.tambem||[])].filter(Boolean);
+const noRamo=(i,rid)=>ramosDe(i).includes(rid);
+const ICO_SH=`<svg class="sh" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>`;
+// repositorio dividido: listado em mais de um ambiente, ou com ferramentas em ramos de ambientes diferentes
+const DIVIDIDO=new Set(D.repos.map(r=>r.chave).filter(k=>new Set([...D.areas.flatMap(a=>(a.subareas||[]).filter(s=>(s.repositorios||[]).some(x=>x.chave===k)).map(s=>s.id)),
+ ...D.itens.filter(i=>i.repo===k).flatMap(i=>[i.ramo,...(i.tambem||[])]).filter(Boolean).map(x=>x.split("/")[0])]).size>1));
+const sh=i=>{const t=ramosDe(i).length>1?tr("compart_ramo"):DIVIDIDO.has(i.repo)?tr("compart_repo",repoOf(i.repo).repo):"";
+ return t?`<span title="${e(t)}" aria-label="${e(t)}">${ICO_SH}</span>`:""};
+const TAGS_K="mr-doc-tags";
+let verTags=(()=>{try{return localStorage.getItem(TAGS_K)==="1"}catch(x){return false}})();
+const itemOf=t=>N[t]?N[t].d:D.itens.find(x=>"t-"+slug(x.id)===t);
+// ferramenta em mais de um ramo: um no por ramo; o do ramo principal e o canonico, os outros levam a ele
+function addTool(i,pai,rid,extra){const can="t-"+slug(i.id),id=rid===i.ramo?can:can+"~"+pai;
+ return add(id,Object.assign({t:"tool",titulo:i.nome,pai,d:i,alias:id===can?"":can},extra||{}))}
 const MODO_K="mr-doc-modo";
 let modo=(()=>{try{return localStorage.getItem(MODO_K)||"ramo"}catch(x){return "ramo"}})();
 let N={};
@@ -251,7 +280,7 @@ function add(id,o){N[id]=Object.assign({id,filhos:[]},o);if(o.pai)N[o.pai].filho
 const NV=D.novidades||[]; let nvRepo="", rfiltro="";
 const nvRow=c=>`<div class="nv"><span class="rp" style="background:${corRepo(c.chave)}22">${e(c.repo)}</span><span><a class="t" href="${e(c.url)}" target="_blank" rel="noopener">${e(c.titulo)}</a></span>
   <span class="m">${e(c.autor)} · <code>${e(c.hash)}</code></span>${c.corpo?`<details><summary>${tr("detalhes")}</summary><pre>${e(c.corpo)}</pre></details>`:""}</div>`;
-const ferr=(s,r,k)=>D.itens.filter(i=>i.ramo===s.id+"/"+r.id&&(!k||i.repo===k)).sort((x,y)=>x.nome.localeCompare(y.nome));
+const ferr=(s,r,k)=>D.itens.filter(i=>noRamo(i,s.id+"/"+r.id)&&(!k||i.repo===k)).sort((x,y)=>x.nome.localeCompare(y.nome));
 function construir(){
  N={};
  add("inicio",{t:"inicio",titulo:tr("inicio")});
@@ -267,21 +296,21 @@ function construir(){
      add("r-"+slug(s.id+"-"+r.id),{t:"ramo",titulo:L(r,"titulo"),solto:true,paiPagina:sid,d:r,sub:s,lista:ferr(s,r).map(i=>"t-"+slug(i.id))});
     }
     for(const k of reps){
-     const pid="p-"+slug(k); add(pid,{t:"repo",titulo:repoOf(k).repo,pai:sid,d:{chave:k,sub:s,area:a}});
+     const can="p-"+slug(k),pid=N[can]?can+"~"+sid:can; add(pid,{t:"repo",titulo:repoOf(k).repo,pai:sid,d:{chave:k,sub:s,area:a},alias:pid===can?"":can});
      for(const r of s.ramos){
       const fs=ferr(s,r,k); if(!fs.length)continue;
       const rid="r-"+slug(s.id+"-"+r.id)+"--"+slug(k); add(rid,{t:"ramo",titulo:L(r,"titulo"),pai:pid,d:r,sub:s,repo:k});
-      fs.forEach(i=>add("t-"+slug(i.id),{t:"tool",titulo:i.nome,pai:rid,d:i}));
+      fs.forEach(i=>addTool(i,rid,s.id+"/"+r.id));
      }
     }
    }else{
     // Area > Subarea > Ramo > ferramenta, com a etiqueta do repositorio quando a subarea tem mais de um
     for(const r of s.ramos){
      const rid="r-"+slug(s.id+"-"+r.id); add(rid,{t:"ramo",titulo:L(r,"titulo"),pai:sid,d:r,sub:s});
-     ferr(s,r).forEach(i=>add("t-"+slug(i.id),{t:"tool",titulo:i.nome,pai:rid,d:i,multi:reps.length>1}));
+     ferr(s,r).forEach(i=>addTool(i,rid,s.id+"/"+r.id));
     }
     // pagina de cada repositorio (fora da arvore, aberta pelos cartoes e etiquetas)
-    for(const k of reps)add("p-"+slug(k),{t:"repo",titulo:repoOf(k).repo,solto:true,d:{chave:k,sub:s,area:a},paiPagina:sid});
+    for(const k of reps)if(!N["p-"+slug(k)])add("p-"+slug(k),{t:"repo",titulo:repoOf(k).repo,solto:true,d:{chave:k,sub:s,area:a},paiPagina:sid});
    }
   }
  }
@@ -291,26 +320,27 @@ function construir(){
 construir();
 const sem=D.itens.filter(i=>!i.ramo);
 let tops=[];const calcTops=()=>{tops=Object.values(N).filter(n=>!n.pai&&!n.solto).map(n=>n.id)};calcTops();
-const count=id=>{const n=N[id];if(n.t==="tool")return 1;if(n.t==="repo"&&n.solto)return D.itens.filter(i=>i.repo===n.d.chave).length;if(n.lista)return n.lista.length;return n.filhos.reduce((s,c)=>s+count(c),0)};
+const idsDe=id=>{const n=N[id];if(n.t==="tool")return [n.d.id];if(n.t==="repo"&&n.solto)return D.itens.filter(i=>i.repo===n.d.chave).map(i=>i.id);if(n.lista)return n.lista.map(t=>itemOf(t).id);return n.filhos.flatMap(idsDe)};
+const count=id=>new Set(idsDe(id)).size;
 
 const open=new Set(["a-design"]); let q="", cur="inicio";
-function hit(n){if(!q)return true;if(n.t==="repo"&&n.titulo.toLowerCase().includes(q))return true;if(n.t==="tool"){const i=n.d;return (i.nome+" "+i.desc+" "+i.tipo+" "+i.nota+" "+repoOf(i.repo).repo).toLowerCase().includes(q)}
+function hit(n){if(!q)return true;if(n.t==="repo"&&n.titulo.toLowerCase().includes(q))return true;if(n.t==="tool"){const i=n.d;return (i.nome+" "+i.desc+" "+resumoDe(i)+" "+i.tipo+" "+i.nota+" "+repoOf(i.repo).repo).toLowerCase().includes(q)}
  return n.titulo.toLowerCase().includes(q)||n.filhos.some(c=>hit(N[c]))}
 function li(id){const n=N[id]; if(!hit(n))return "";
  const isOpen=q?true:open.has(id); const kids=isOpen?n.filhos.map(li).join(""):"";
  const tg=n.filhos.length?`<button class="tg" data-tg="${id}" aria-expanded="${isOpen}" aria-label="${isOpen?tr("fechar"):tr("abrir")} ${e(n.titulo)}">${isOpen?"−":"+"}</button>`:`<span class="tg"></span>`;
  let lab=e(n.titulo);
- if(n.t==="tool")lab=dot(stOf(n.d))+lab+(n.multi?tagRepo(n.d.repo):"")+(n.d.mover_para?` <span class="mv" title="${tr("vai_para")} ${e(n.d.mover_para)}">➜</span>`:"");
- else if(n.t==="repo")lab=`<span class="rp-ic" style="--c:${corRepo(n.d.chave)}"></span>`+lab+` <small>(${count(id)})</small>`;
+ if(n.t==="tool")lab=dot(stOf(n.d))+lab+sh(n.d)+(verTags&&modo==="ramo"?tagRepo(n.d.repo):"")+(n.d.mover_para?` <span class="mv" title="${tr("vai_para")} ${e(n.d.mover_para)}">➜</span>`:"");
+ else if(n.t==="repo")lab=`<span class="rp-ic" style="--c:${corRepo(n.d.chave)}"></span>`+lab+(DIVIDIDO.has(n.d.chave)?`<span title="${e(tr("compart_repo",n.titulo))}">${ICO_SH}</span>`:"")+` <small>(${count(id)})</small>`;
  else if(n.t==="novidades")lab+=` <small>(${NV.length})</small>`;
  else if(n.t!=="inicio"&&n.t!=="repo")lab+=` <small>(${count(id)})</small>`;
- return `<li><div class="row${id===cur?" sel":""}">${tg}<a class="lb${n.t==="tool"?" tool":""}" href="#${id}">${lab}</a></div>${kids?`<ul>${kids}</ul>`:""}</li>`}
+ return `<li><div class="row${id===cur||(n.alias&&n.alias===cur)?" sel":""}">${tg}<a class="lb${n.t==="tool"?" tool":""}" href="#${n.alias||id}">${lab}</a></div>${kids?`<ul>${kids}</ul>`:""}</li>`}
 function drawTree(){document.getElementById("tree").innerHTML=tops.map(li).join("")}
 
 const crumb=id=>{const p=[];let n=N[id];while(n){p.unshift(n);n=n.pai?N[n.pai]:(n.paiPagina?N[n.paiPagina]:null)}
  return `<div class="crumb"><a href="#inicio">${tr("inicio")}</a>${p.filter(x=>x.id!=="inicio").map(x=>` › <a href="#${x.id}">${e(x.titulo)}</a>`).join("")}</div>`};
-const toolRow=(tid,comRepo)=>{const i=N[tid]?N[tid].d:D.itens.find(x=>"t-"+slug(x.id)===tid);return `<div class="li"><span>${dot(stOf(i))}<a href="#${tid}">${e(i.nome)}</a>${comRepo?tagRepo(i.repo):""} <small class="empty">${e(tipo(i.tipo))}</small>${i.mover_para?` <span class="mv">➜ ${e(i.mover_para)}</span>`:""}</span><span class="st">${e(stName(stOf(i)))}</span><p>${e(i.desc)}</p></div>`};
-const legend=()=>`<div class="legend">${Object.keys(ST).concat(["sem-ramo"]).map(k=>`<span>${dot(k)}${e(stName(k))}</span>`).join("")}<span><span class="mv">➜</span> ${tr("repo_errado")}</span></div>`;
+const toolRow=(tid,comRepo)=>{const i=itemOf(tid),href="t-"+slug(i.id);return `<div class="li"><span>${dot(stOf(i))}<a href="#${href}">${e(i.nome)}</a>${sh(i)}${comRepo?tagRepo(i.repo):""} <small class="empty">${e(tipo(i.tipo))}</small>${i.mover_para?` <span class="mv">➜ ${e(i.mover_para)}</span>`:""}</span><span class="st">${e(stName(stOf(i)))}</span><p>${e(resumoDe(i))}</p></div>`};
+const legend=()=>`<div class="legend">${Object.keys(ST).concat(["sem-ramo"]).map(k=>`<span>${dot(k)}${e(stName(k))}</span>`).join("")}<span><span class="mv">➜</span> ${tr("repo_errado")}</span><span>${ICO_SH} ${tr("compart")}</span></div>`;
 const histOf=id=>D.historico.flatMap(h=>h.mudancas.filter(c=>c.id===id).map(c=>Object.assign({},c,{data:h.data,autor:h.autor})));
 const labs={"+":"entrou","-":"saiu","ramo":"mudou_ramo","status":"mudou_status"};const lab=new Proxy({},{get:(o,k)=>tr(labs[k])});
 const cartaoRepo=(k,s)=>{const x=repoOf(k),fs=D.itens.filter(i=>i.repo===k),nr=new Set(fs.map(i=>i.ramo)).size;
@@ -336,29 +366,40 @@ const P={
   ${a.donos&&a.donos.length?`<p><b>${tr("donos")}:</b> ${a.donos.map(e).join(", ")} ${tr("mesmos_dir")}</p>`:""}
   ${a.regra?`<div class="box"><b>${tr("regra_area")}:</b> ${e(L(a,"regra"))}</div>`:""}
   ${n.filhos.length?`<h2>${tr("para_onde")}</h2><div class="list">${n.filhos.map(s=>{const d=N[s].d;return `<div class="li"><a href="#${s}">${e(L(d,"titulo"))}</a><span class="st">${e(d.repositorios.map(r=>r.repo).join(", "))}</span><p>${e(L(d,"quando_usar"))}</p></div>`}).join("")}</div>`:`<p class="empty">${tr("a_definir")}</p>`}`},
- sub:n=>{const s=n.d;return `${crumb(n.id)}<h1>${e(L(s,"titulo"))}</h1><p class="lead">${e(L(s,"quando_usar"))}</p>
+ sub:n=>{const s=n.d;return `${crumb(n.id)}<p class="kick">${tr("ambiente")}</p><h1>${e(L(s,"titulo"))}</h1><p class="lead">${e(L(s,"quando_usar"))}</p>
   <h2>${tr("repos_tit")} (${s.repositorios.length})</h2><div class="tiles">${s.repositorios.map(r=>cartaoRepo(r.chave,s)).join("")}</div>
   <h2>${tr("ramos")}</h2><div class="tiles">${s.ramos.map(r=>{const fs=ferr(s,r);const rid="r-"+slug(s.id+"-"+r.id);
    const alvo=N[rid]?rid:(fs.length?"t-"+slug(fs[0].id):"");
    return `<a class="tile" href="#${rid}"><span class="n">${fs.length}</span><b>${e(L(r,"titulo"))}</b><span>${e(L(r,"resumo"))}</span>${s.repositorios.length>1&&fs.length?barraRepos(fs):""}</a>`}).join("")}</div>`},
- ramo:n=>{const F=n.lista||n.filhos;const reps=[...new Set(F.map(t=>N[t].d.repo))];const varios=reps.length>1&&!n.repo;
-  const L=F.filter(t=>!rfiltro||N[t].d.repo===rfiltro);
-  const grupos=varios?reps.filter(k=>!rfiltro||k===rfiltro).map(k=>`<h2 class="grp">${tagRepo(k,true)} <a href="#p-${slug(k)}">${e(repoOf(k).repo)}</a> <small class="empty">${L.filter(t=>N[t].d.repo===k).length}</small></h2><div class="list">${L.filter(t=>N[t].d.repo===k).map(t=>toolRow(t)).join("")}</div>`).join(""):
+ ramo:n=>{const F=n.lista||n.filhos;const reps=[...new Set(F.map(t=>itemOf(t).repo))];const varios=reps.length>1&&!n.repo;
+  const LF=F.filter(t=>!rfiltro||itemOf(t).repo===rfiltro);
+  const grupos=varios?reps.filter(k=>!rfiltro||k===rfiltro).map(k=>`<h2 class="grp">${tagRepo(k,true)} <a href="#p-${slug(k)}">${e(repoOf(k).repo)}</a> <small class="empty">${LF.filter(t=>itemOf(t).repo===k).length}</small></h2><div class="list">${LF.filter(t=>itemOf(t).repo===k).map(t=>toolRow(t)).join("")}</div>`).join(""):
    (F.length?`<div class="list">${F.map(t=>toolRow(t)).join("")}</div>`:`<p class="empty">${tr("nenhuma")}</p>`);
   return `${crumb(n.id)}<h1>${e(n.titulo)}${n.repo?tagRepo(n.repo,true):""}</h1><p class="lead">${e(L(n.d,"resumo"))}</p>
-  ${varios?`<div class="chips"><button class="fl${rfiltro?"":" on"}" data-rf="">${tr("todos")} (${F.length})</button>${reps.map(k=>`<button class="fl${rfiltro===k?" on":""}" data-rf="${e(k)}">${e(repoOf(k).repo)} (${F.filter(t=>N[t].d.repo===k).length})</button>`).join("")}</div>`:""}
+  ${varios?`<div class="chips"><button class="fl${rfiltro?"":" on"}" data-rf="">${tr("todos")} (${F.length})</button>${reps.map(k=>`<button class="fl${rfiltro===k?" on":""}" data-rf="${e(k)}">${e(repoOf(k).repo)} (${F.filter(t=>itemOf(t).repo===k).length})</button>`).join("")}</div>`:""}
   ${grupos}<h2>${tr("legenda")}</h2>${legend()}`},
- repo:n=>{const k=n.d.chave,x=repoOf(k),s=n.d.sub,fs=D.itens.filter(i=>i.repo===k);
-  return `${crumb(n.id)}<h1><span class="rp-ic" style="--c:${corRepo(k)};width:22px;height:22px;vertical-align:-3px"></span>${e(x.repo)}</h1>
-  <p class="lead">${tr("repo_de",e(L(n.d.area,"titulo"))+" › "+e(L(s,"titulo")),fs.length)}</p>
-  <div class="chips"><a class="chip" href="${e(x.url)}" target="_blank" rel="noopener">${tr("abrir_gh")}</a>${x.commit?`<span class="chip">${tr("ultimo_commit")} <code>${e(x.commit)}</code> · ${e(fdata(x.data))}</span>`:""}<a class="chip" href="#novidades" data-nvr="${e(x.repo)}">${tr("nov_repo")}</a></div>
-  ${s.ramos.map(r=>{const f=fs.filter(i=>i.ramo===s.id+"/"+r.id);return f.length?`<h2 class="grp">${e(L(r,"titulo"))} <small class="empty">${f.length}</small></h2><div class="list">${f.sort((a,b)=>a.nome.localeCompare(b.nome)).map(i=>toolRow("t-"+slug(i.id))).join("")}</div>`:""}).join("")}
+ repo:n=>{const k=n.d.chave,x=repoOf(k),fs=D.itens.filter(i=>i.repo===k),AMB=ambDo(k);
+  const tipos={};fs.forEach(i=>tipos[i.tipo]=(tipos[i.tipo]||0)+1);
+  const conteudo=(LANG==="en"&&x.conteudo_en)||x.conteudo||[];
+  const porRamo=s=>s.ramos.map(r=>{const f=fs.filter(i=>noRamo(i,s.id+"/"+r.id));return f.length?`<h2 class="grp">${e(L(r,"titulo"))} <small class="empty">${f.length}</small></h2><div class="list">${f.sort((a,b)=>a.nome.localeCompare(b.nome)).map(i=>toolRow("t-"+slug(i.id))).join("")}</div>`:""}).join("");
+  return `${crumb(n.id)}<p class="kick">${tr("repositorio")}</p><h1><span class="rp-ic" style="--c:${corRepo(k)};width:22px;height:22px;vertical-align:-3px"></span>${e(x.repo)}${DIVIDIDO.has(k)?`<span title="${e(tr("compart_repo",x.repo))}">${ICO_SH}</span>`:""}</h1>
+  ${L(x,"resumo")?`<p class="resumo">${e(L(x,"resumo"))}</p>`:""}
+  <p class="lead">${tr("repo_de",[...new Set(AMB.map(m=>m.a))].map(a=>e(L(a,"titulo"))+" › "+AMB.filter(m=>m.a===a).map(m=>e(L(m.s,"titulo"))).join(", ")).join(" · "),fs.length)}</p>
+  <div class="chips">${AMB.map(m=>`<a class="chip" href="#${m.id}">${tr("ambiente")}: <b>${e(L(m.s,"titulo"))}</b></a>`).join("")}<a class="chip" href="${e(x.url)}" target="_blank" rel="noopener">${tr("abrir_gh")}</a>${x.commit?`<span class="chip">${tr("ultimo_commit")} <code>${e(x.commit)}</code> · ${e(fdata(x.data))}</span>`:""}<a class="chip" href="#novidades" data-nvr="${e(x.repo)}">${tr("nov_repo")}</a></div>
+  ${conteudo.length?`<h2>${tr("o_que_tem")}</h2><ul class="tem">${conteudo.map(c=>`<li>${e(c)}</li>`).join("")}</ul>`:""}
+  ${fs.length?`<p class="empty">${tr("tipos_t")}: ${Object.entries(tipos).sort((a,b)=>b[1]-a[1]).map(([t,c])=>`${e(tipo(t))} <b>${c}</b>`).join(" · ")}</p>`:""}
+  ${AMB.length>1?AMB.map(m=>`<h2>${tr("ambiente")}: <a href="#${m.id}" style="color:inherit">${e(L(m.s,"titulo"))}</a> <small class="empty">${fs.filter(i=>ramosDe(i).some(x=>x.startsWith(m.s.id+"/"))).length}</small></h2>${porRamo(m.s)}`).join(""):`<h2>${tr("por_ramo")}</h2>${AMB.length?porRamo(AMB[0].s):""}`}
   <h2>${tr("legenda")}</h2>${legend()}`},
  semramo:n=>`${crumb(n.id)}<h1>${tr("sem_ramo")}</h1><p class="lead">${tr("lead_sem")}</p><div class="list">${n.filhos.map(toolRow).join("")}</div>`,
- tool:n=>{const i=n.d,r=repoOf(i.repo),h=histOf(i.id);return `${crumb(n.id)}<h1>${e(i.nome)}</h1>
+ tool:n=>{const i=n.d,r=repoOf(i.repo),h=histOf(i.id);const rm=i.ramo?i.ramo.split("/"):[];
+  const sub=rm.length?D.areas.flatMap(a=>(a.subareas||[]).map(s=>({a,s}))).find(m=>m.s.id===rm[0]):null,ram=sub?sub.s.ramos.find(x=>x.id===rm[1]):null;
+  const ondeRamo=x=>{const [si,ri]=x.split("/");const m=D.areas.flatMap(a=>(a.subareas||[]).map(s=>({a,s}))).find(m=>m.s.id===si);const rr=m&&m.s.ramos.find(y=>y.id===ri);
+   return m&&rr?`<a href="#s-${slug(m.a.id+"-"+m.s.id)}">${e(L(m.s,"titulo"))}</a> › <a href="#r-${slug(si+"-"+ri)}">${e(L(rr,"titulo"))}</a>`:e(x)};
+  return `${crumb(n.id)}<h1>${e(i.nome)}${sh(i)}</h1>
+  <p class="lead">${tr("ferr_do")} <a href="#p-${slug(i.repo)}">${tagRepo(i.repo,true)}</a>${sub?` · ${tr("ambiente")} <a href="#s-${slug(sub.a.id+"-"+sub.s.id)}">${e(L(sub.s,"titulo"))}</a>${ram?` › <a href="#r-${slug(sub.s.id+"-"+ram.id)}">${e(L(ram,"titulo"))}</a>`:""}`:""}${(i.tambem||[]).length?`<br>${ICO_SH} ${tr("tambem_em")}: ${i.tambem.map(ondeRamo).join(" · ")}`:""}</p>
   <div class="chips"><span class="chip">${e(tipo(i.tipo))}</span><span class="chip">${dot(stOf(i))}${e(stName(stOf(i)))}</span><a class="chip" href="#p-${slug(i.repo)}">${tagRepo(i.repo,true)}</a></div>
   ${i.mover_para?`<div class="box">${tr("vai_box",e(i.mover_para))}</div>`:""}
-  <h2>${tr("o_que_faz")}</h2><p>${e(i.desc)||`<span class="empty">${tr("sem_desc")}</span>`}</p>
+  ${L(i,"resumo")?`<h2>${tr("resumo_t")}</h2><p class="resumo">${e(L(i,"resumo"))}</p><h2>${tr("desc_repo")}</h2>`:`<h2>${tr("o_que_faz")}</h2>`}<p>${e(i.desc)||`<span class="empty">${tr("sem_desc")}</span>`}</p>
   ${i.nota?`<h2>${tr("onde_usada")}</h2><p>${e(i.nota)}</p>`:""}
   <h2>${tr("detalhes")}</h2><dl><dt>${tr("status")}</dt><dd>${e(stName(stOf(i)))}${ST[i.status]&&i.ramo?` — ${e(L(ST[i.status],"nota"))}`:""}</dd>
   <dt>${tr("repositorio")}</dt><dd><a href="#p-${slug(i.repo)}">${e(r.repo)}</a> · <a href="${e(r.url)}" target="_blank" rel="noopener">GitHub</a></dd>
@@ -369,6 +410,7 @@ const P={
 };
 function show(){
  let id=(location.hash||"#inicio").slice(1);
+ if(N[id]&&N[id].alias)id=N[id].alias;
  if(!N[id]&&id.startsWith("r-")&&id.includes("--"))id=id.split("--")[0];
  if(cur!==id)rfiltro="";
  cur=N[id]?id:"inicio";
@@ -384,7 +426,9 @@ document.getElementById("page").addEventListener("click",ev=>{
  const v=ev.target.closest("[data-nvr]");if(v){nvRepo=v.dataset.nvr;return}
  const b=ev.target.closest("[data-nv]");if(!b)return;
  nvRepo=b.dataset.nv; document.getElementById("page").innerHTML=P.novidades(N.novidades)});
-const marcaModo=()=>document.querySelectorAll("[data-modo]").forEach(b=>b.classList.toggle("on",b.dataset.modo===modo));
+const marcaModo=()=>{document.querySelectorAll("[data-modo]").forEach(b=>b.classList.toggle("on",b.dataset.modo===modo));document.getElementById("optTags").hidden=modo!=="ramo"};
+const cxTags=document.getElementById("verTags");cxTags.checked=verTags;
+cxTags.addEventListener("change",()=>{verTags=cxTags.checked;try{localStorage.setItem(TAGS_K,verTags?"1":"0")}catch(x){}drawTree()});
 document.querySelector(".modo").addEventListener("click",ev=>{const b=ev.target.closest("[data-modo]");if(!b||b.dataset.modo===modo)return;
  modo=b.dataset.modo;try{localStorage.setItem(MODO_K,modo)}catch(x){}
  construir();calcTops();marcaModo();
