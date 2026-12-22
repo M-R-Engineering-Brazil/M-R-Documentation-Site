@@ -87,6 +87,7 @@ header .hdr:hover{border-color:var(--g)}
 .nv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .nv .rp{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--sel);color:var(--ink);white-space:nowrap;align-self:start;margin-top:2px}
 .nv .t{font-weight:600}
+.nv time{font-weight:600;color:var(--ink)}
 .nv details.nvt{font-size:inherit}
 .nv details.nvt>summary{font-size:inherit;color:var(--mute)}
 .nv details.nvt>summary .t{color:var(--link);text-decoration:underline}
@@ -172,8 +173,8 @@ const TX={
   lead_inicio:"Todas as ferramentas, skills e apps que os agentes usam na M&amp;R, organizados por área. Abra a árvore à esquerda com o <b>+</b> ou clique num nome para ver a página dele.",
   repos_tit:"Repositórios",ferramentas:"ferramentas",repositorios:"repositórios",no_errado:"no repositório errado",atualizado:"atualizado em",a_definir:"Estrutura a definir.",
   ver_novidades:n=>`Ver todas as novidades (${n})`,sem_commits:"Sem commits recentes.",mud_espelho:"Mudanças recentes no espelho",e_mais:n=>`… e mais ${n}`,sem_mud:"Sem mudanças.",legenda:"Legenda",
-  lead_nov:"Os últimos commits de cada repositório (últimos 90 dias, sem merges) e as mudanças registradas no espelho. Clique no título para ver a página da ferramenta que mudou; se foram várias, abre a lista delas. O commit no GitHub fica no link ao lado do autor.",
-  nv_ferr:n=>`${n} ferramentas`,ver_commit:"commit",
+  lead_nov:"Os últimos commits de cada repositório (últimos 90 dias, sem merges) e as mudanças registradas no espelho. Clique no título para ver a página da ferramenta que mudou; se foram várias, abre a lista delas. O commit no GitHub fica no link ao lado do autor. Horas no horário de Brasília.",
+  nv_ferr:n=>`${n} ferramentas`,ver_commit:"commit",brasilia:"horário de Brasília",
   todos:"Todos",sem_periodo:"Sem commits no período.",hist_espelho:"Histórico do espelho",donos:"Donos",mesmos_dir:"(mesmos direitos)",regra_area:"Regra da área",
   para_onde:"Ambientes: para onde vai o pedido",ramos:"Ramos",nenhuma:"Nenhuma ferramenta ainda.",abrir_gh:"Abrir no GitHub",ultimo_commit:"último commit lido",nov_repo:"Novidades deste repositório",
   repo_de:(a,n)=>`Repositório de <b>${a}</b>. ${n} ${n===1?"ferramenta":"ferramentas"}.`,
@@ -195,8 +196,8 @@ const TX={
   lead_inicio:"Every tool, skill and app the agents use at M&amp;R, organized by area. Open the tree on the left with <b>+</b> or click a name to see its page.",
   repos_tit:"Repositories",ferramentas:"tools",repositorios:"repositories",no_errado:"in the wrong repository",atualizado:"updated on",a_definir:"Structure to be defined.",
   ver_novidades:n=>`See everything new (${n})`,sem_commits:"No recent commits.",mud_espelho:"Recent changes to the mirror",e_mais:n=>`… and ${n} more`,sem_mud:"No changes.",legenda:"Legend",
-  lead_nov:"The latest commits of each repository (last 90 days, no merges) and the changes recorded in the mirror. Click a title to see the page of the tool that changed; if there were several, it opens their list. The GitHub commit is in the link next to the author.",
-  nv_ferr:n=>`${n} tools`,ver_commit:"commit",
+  lead_nov:"The latest commits of each repository (last 90 days, no merges) and the changes recorded in the mirror. Click a title to see the page of the tool that changed; if there were several, it opens their list. The GitHub commit is in the link next to the author. Times are Brasília time.",
+  nv_ferr:n=>`${n} tools`,ver_commit:"commit",brasilia:"Brasília time",
   todos:"All",sem_periodo:"No commits in the period.",hist_espelho:"Mirror history",donos:"Owners",mesmos_dir:"(same rights)",regra_area:"Area rule",
   para_onde:"Environments: where a request goes",ramos:"Branches",nenhuma:"No tools yet.",abrir_gh:"Open on GitHub",ultimo_commit:"last commit read",nov_repo:"What's new in this repository",
   repo_de:(a,n)=>`Repository of <b>${a}</b>. ${n} ${n===1?"tool":"tools"}.`,
@@ -212,6 +213,11 @@ const TX={
 const tr=(k,...a)=>{const v=(TX[LANG]||TX.pt)[k]??TX.pt[k];return typeof v==="function"?v(...a):v};
 const L=(o,f)=>(o&&LANG==="en"&&o[f+"_en"])||(o?o[f]:"")||"";
 const fdata=d=>{const p=String(d||"").split("-");return p.length===3?(LANG==="en"?`${p[1]}/${p[2]}/${p[0]}`:`${p[2]}/${p[1]}/${p[0]}`):String(d||"")};
+// instante UTC -> dia e hora de Brasilia, iguais para todos, em qualquer computador; sem instante, so o dia
+const FH=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+const momento=o=>{const d=new Date(o.quando||"");if(isNaN(d))return {dia:o.data,hora:"",seg:""};
+ const p=Object.fromEntries(FH.formatToParts(d).map(x=>[x.type,x.value]));return {dia:`${p.year}-${p.month}-${p.day}`,hora:`${p.hour}:${p.minute}`,seg:`${p.hour}:${p.minute}:${p.second}`}};
+const fhora=(o,comDia)=>{const m=momento(o),d=fdata(m.dia);return m.hora?`<time datetime="${o.quando}" title="${d} ${m.seg} (${tr("brasilia")})">${comDia?d+" ":""}${m.hora}</time>`:comDia?d:""};
 const aoMudarIdioma=[];
 const temaAtual=()=>{if(document.documentElement.dataset.theme)return document.documentElement.dataset.theme;const m=getComputedStyle(document.body||document.documentElement).backgroundColor.match(/\d+/g)||[255,255,255];return (0.299*m[0]+0.587*m[1]+0.114*m[2])<128?"dark":"light"};
 function marcaTema(){const escuro=temaAtual()==="dark";document.querySelectorAll("[data-tema]").forEach(b=>{b.textContent=escuro?"☀":"☾";
@@ -283,14 +289,14 @@ const MODO_K="mr-doc-modo";
 let modo=(()=>{try{return localStorage.getItem(MODO_K)||"ramo"}catch(x){return "ramo"}})();
 let N={};
 function add(id,o){N[id]=Object.assign({id,filhos:[]},o);if(o.pai)N[o.pai].filhos.push(id);return N[id]}
-const NV=D.novidades||[]; let nvRepo="", rfiltro="";
+const NV=(D.novidades||[]).map(c=>Object.assign({},c,{data:momento(c).dia})); let nvRepo="", rfiltro="";
 // novidade: o titulo leva a pagina da ferramenta; com varias, abre a lista delas; sem nenhuma, a pagina do repositorio
-const nvRow=c=>{const fs=(c.ferramentas||[]).map(x=>D.itens.find(i=>i.id===x)).filter(Boolean),t=e(c.titulo),temRepo=D.repos.some(r=>r.chave===c.chave);
+const nvRow=(c,comDia)=>{const fs=(c.ferramentas||[]).map(x=>D.itens.find(i=>i.id===x)).filter(Boolean),t=e(c.titulo),temRepo=D.repos.some(r=>r.chave===c.chave);
  const tit=fs.length===1?`<a class="t" href="#t-${slug(fs[0].id)}">${t}</a>`:
   fs.length?`<details class="nvt"><summary><span class="t">${t}</span> <small>${tr("nv_ferr",fs.length)}</small></summary><div class="list">${fs.map(i=>toolRow("t-"+slug(i.id))).join("")}</div></details>`:
   temRepo?`<a class="t" href="#p-${slug(c.chave)}">${t}</a>`:`<span class="t">${t}</span>`;
  return `<div class="nv"><span class="rp" style="background:${corRepo(c.chave)}22">${e(c.repo)}</span><div>${tit}</div>
-  <span class="m">${fs.length===1?`${dot(stOf(fs[0]))}<a href="#t-${slug(fs[0].id)}">${e(fs[0].nome)}</a> · `:""}${e(c.autor)} · <a href="${e(c.url)}" target="_blank" rel="noopener">${tr("ver_commit")} <code>${e(c.hash)}</code></a></span>${c.corpo?`<details><summary>${tr("detalhes")}</summary><pre>${e(c.corpo)}</pre></details>`:""}</div>`};
+  <span class="m">${fs.length===1?`${dot(stOf(fs[0]))}<a href="#t-${slug(fs[0].id)}">${e(fs[0].nome)}</a> · `:""}${[fhora(c,comDia===true),e(c.autor)].filter(Boolean).join(" · ")} · <a href="${e(c.url)}" target="_blank" rel="noopener">${tr("ver_commit")} <code>${e(c.hash)}</code></a></span>${c.corpo?`<details><summary>${tr("detalhes")}</summary><pre>${e(c.corpo)}</pre></details>`:""}</div>`};
 const ferr=(s,r,k)=>D.itens.filter(i=>noRamo(i,s.id+"/"+r.id)&&(!k||i.repo===k)).sort((x,y)=>x.nome.localeCompare(y.nome));
 function construir(){
  N={};
@@ -352,7 +358,7 @@ const crumb=id=>{const p=[];let n=N[id];while(n){p.unshift(n);n=n.pai?N[n.pai]:(
  return `<div class="crumb"><a href="#inicio">${tr("inicio")}</a>${p.filter(x=>x.id!=="inicio").map(x=>` › <a href="#${x.id}">${e(x.titulo)}</a>`).join("")}</div>`};
 const toolRow=(tid,comRepo)=>{const i=itemOf(tid),href="t-"+slug(i.id);return `<div class="li"><span>${dot(stOf(i))}<a href="#${href}">${e(i.nome)}</a>${sh(i)}${comRepo?tagRepo(i.repo):""} <small class="empty">${e(tipo(i.tipo))}</small>${i.mover_para?` <span class="mv">➜ ${e(i.mover_para)}</span>`:""}</span><span class="st">${e(stName(stOf(i)))}</span><p>${e(resumoDe(i))}</p></div>`};
 const legend=()=>`<div class="legend">${Object.keys(ST).concat(["sem-ramo"]).map(k=>`<span>${dot(k)}${e(stName(k))}</span>`).join("")}<span><span class="mv">➜</span> ${tr("repo_errado")}</span><span>${ICO_SH} ${tr("compart")}</span></div>`;
-const histOf=id=>D.historico.flatMap(h=>h.mudancas.filter(c=>c.id===id).map(c=>Object.assign({},c,{data:h.data,autor:h.autor})));
+const histOf=id=>D.historico.flatMap(h=>h.mudancas.filter(c=>c.id===id).map(c=>Object.assign({},c,{data:h.data,quando:h.quando,autor:h.autor})));
 const labs={"+":"entrou","-":"saiu","ramo":"mudou_ramo","status":"mudou_status"};const lab=new Proxy({},{get:(o,k)=>tr(labs[k])});
 const cartaoRepo=(k,s)=>{const x=repoOf(k),fs=D.itens.filter(i=>i.repo===k),nr=new Set(fs.map(i=>i.ramo)).size;
   return `<a class="tile repo" style="--c:${corRepo(k)}" href="#p-${slug(k)}"><span class="n">${fs.length}</span><b>${e(x.repo)}</b><span>${tr("ramos_n",nr)}</span><span class="meta">${x.commit?`<code>${e(x.commit)}</code> · ${e(fdata(x.data))}`:tr("nao_lido")}</span></a>`};
@@ -363,8 +369,8 @@ const P={
   <p class="lead">${tr("lead_inicio")}</p>
   <div class="chips"><span class="chip"><b>${D.itens.length}</b> ${tr("ferramentas")}</span><span class="chip"><b>${D.repos.length}</b> ${tr("repositorios")}</span><span class="chip"><b>${D.itens.filter(i=>i.mover_para).length}</b> ${tr("no_errado")}</span><span class="chip"><b>${sem.length}</b> ${tr("sem_ramo").toLowerCase()}</span>${D.atualizado?`<span class="chip">${tr("atualizado")} <b>${e(fdata(D.atualizado))}</b></span>`:""}</div>
   ${D.areas.map(a=>{const aid="a-"+slug(a.id);return `<h2><a href="#${aid}" style="color:inherit">${e(L(a,"titulo"))}</a></h2>${N[aid].filhos.length?`<div class="tiles">${N[aid].filhos.map(s=>`<a class="tile" href="#${s}"><span class="n">${count(s)}</span><b>${e(N[s].titulo)}</b><span>${N[s].d.repositorios.map(r=>tagRepo(r.chave)).join(" ")}</span>${N[s].d.repositorios.length>1?barraRepos(D.itens.filter(i=>i.ramo&&i.ramo.startsWith(N[s].d.id+"/"))):""}</a>`).join("")}</div>`:`<p class="empty">${e(L(a,"resumo")||tr("a_definir"))}</p>`}`}).join("")}
-  <h2><a href="#novidades" style="color:inherit">${tr("novidades")}</a></h2>${NV.length?`<div class="list">${NV.slice(0,5).map(c=>nvRow(Object.assign({},c,{autor:fdata(c.data)+" · "+c.autor}))).join("")}</div><p><a href="#novidades">${tr("ver_novidades",NV.length)}</a></p>`:`<p class="empty">${tr("sem_commits")}</p>`}
-  <h2>${tr("mud_espelho")}</h2>${D.historico.slice(0,5).map(h=>`<p><b>${e(fdata(h.data))}</b> · ${e(h.autor)}${h.nota?` · ${e(h.nota)}`:""}</p>${h.mudancas.length?`<ul class="hist">${h.mudancas.slice(0,8).map(c=>{const t="t-"+slug(c.id);return `<li>${lab[c.tipo]}: ${N[t]?`<a href="#${t}">${e(c.nome)}</a>`:e(c.nome)}${c.para?` → ${e(c.para)}`:""}</li>`}).join("")}${h.mudancas.length>8?`<li>${tr("e_mais",h.mudancas.length-8)}</li>`:""}</ul>`:""}`).join("")||`<p class="empty">${tr("sem_mud")}</p>`}
+  <h2><a href="#novidades" style="color:inherit">${tr("novidades")}</a></h2>${NV.length?`<div class="list">${NV.slice(0,5).map(c=>nvRow(c,true)).join("")}</div><p><a href="#novidades">${tr("ver_novidades",NV.length)}</a></p>`:`<p class="empty">${tr("sem_commits")}</p>`}
+  <h2>${tr("mud_espelho")}</h2>${D.historico.slice(0,5).map(h=>`<p><b>${fhora(h,true)}</b> · ${e(h.autor)}${h.nota?` · ${e(h.nota)}`:""}</p>${h.mudancas.length?`<ul class="hist">${h.mudancas.slice(0,8).map(c=>{const t="t-"+slug(c.id);return `<li>${lab[c.tipo]}: ${N[t]?`<a href="#${t}">${e(c.nome)}</a>`:e(c.nome)}${c.para?` → ${e(c.para)}`:""}</li>`}).join("")}${h.mudancas.length>8?`<li>${tr("e_mais",h.mudancas.length-8)}</li>`:""}</ul>`:""}`).join("")||`<p class="empty">${tr("sem_mud")}</p>`}
   <h2>${tr("legenda")}</h2>${legend()}`,
  novidades:n=>{const reps=[...new Set(NV.map(c=>c.repo))].sort();
   const L=NV.filter(c=>!nvRepo||c.repo===nvRepo);
@@ -372,7 +378,7 @@ const P={
   return `${crumb(n.id)}<h1>${tr("novidades")}</h1><p class="lead">${tr("lead_nov")}</p>
   <div class="chips"><button class="fl${nvRepo?"":" on"}" data-nv="">${tr("todos")} (${NV.length})</button>${reps.map(r=>`<button class="fl${nvRepo===r?" on":""}" data-nv="${e(r)}">${e(r)} (${NV.filter(c=>c.repo===r).length})</button>`).join("")}</div>
   ${dias.length?dias.map(d=>`<h2 class="dt">${e(fdata(d))}</h2><div class="list">${L.filter(c=>c.data===d).map(nvRow).join("")}</div>`).join(""):`<p class="empty">${tr("sem_periodo")}</p>`}
-  <h2>${tr("hist_espelho")}</h2>${D.historico.map(h=>`<p><b>${e(fdata(h.data))}</b> · ${e(h.autor)}${h.nota?` · ${e(h.nota)}`:""}</p>${h.mudancas.length?`<ul class="hist">${h.mudancas.map(c=>{const t="t-"+slug(c.id);return `<li>${lab[c.tipo]}: ${N[t]?`<a href="#${t}">${e(c.nome)}</a>`:e(c.nome)}${c.para?` → ${e(c.para)}`:""}</li>`}).join("")}</ul>`:""}`).join("")||`<p class="empty">${tr("sem_mud")}</p>`}`},
+  <h2>${tr("hist_espelho")}</h2>${D.historico.map(h=>`<p><b>${fhora(h,true)}</b> · ${e(h.autor)}${h.nota?` · ${e(h.nota)}`:""}</p>${h.mudancas.length?`<ul class="hist">${h.mudancas.map(c=>{const t="t-"+slug(c.id);return `<li>${lab[c.tipo]}: ${N[t]?`<a href="#${t}">${e(c.nome)}</a>`:e(c.nome)}${c.para?` → ${e(c.para)}`:""}</li>`}).join("")}</ul>`:""}`).join("")||`<p class="empty">${tr("sem_mud")}</p>`}`},
  area:n=>{const a=n.d;return `${crumb(n.id)}<h1>${e(L(a,"titulo"))}</h1><p class="lead">${e(L(a,"resumo"))}</p>
   ${a.donos&&a.donos.length?`<p><b>${tr("donos")}:</b> ${a.donos.map(e).join(", ")} ${tr("mesmos_dir")}</p>`:""}
   ${a.regra?`<div class="box"><b>${tr("regra_area")}:</b> ${e(L(a,"regra"))}</div>`:""}
@@ -417,7 +423,7 @@ const P={
   <dt>${tr("arquivo")}</dt><dd><code>${e(i.caminho)}</code></dd><dt>Id</dt><dd><code>${e(i.id)}</code></dd>
   <dt>${tr("desde")}</dt><dd>${i.desde==="inicial"?tr("inventario_inicial"):e(fdata(i.desde))}</dd></dl>
   <p><a class="btn" href="${e(i.url)}" target="_blank" rel="noopener">${tr("abrir_gh")}</a></p>
-  ${h.length?`<h2>${tr("historico")}</h2><ul class="hist">${h.map(c=>`<li><b>${e(fdata(c.data))}</b> · ${e(c.autor)} · ${lab[c.tipo]}${c.de?` ${tr("de")} ${e(c.de)}`:""}${c.para?` ${tr("para")} ${e(c.para)}`:""}</li>`).join("")}</ul>`:""}`}
+  ${h.length?`<h2>${tr("historico")}</h2><ul class="hist">${h.map(c=>`<li><b>${fhora(c,true)}</b> · ${e(c.autor)} · ${lab[c.tipo]}${c.de?` ${tr("de")} ${e(c.de)}`:""}${c.para?` ${tr("para")} ${e(c.para)}`:""}</li>`).join("")}</ul>`:""}`}
 };
 function show(){
  let id=(location.hash||"#inicio").slice(1);
