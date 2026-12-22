@@ -86,7 +86,11 @@ header .hdr{color:#fff;text-decoration:none;font-weight:600;font-size:14px;paddi
 header .hdr:hover{border-color:var(--g)}
 .nv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .nv .rp{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--sel);color:var(--ink);white-space:nowrap;align-self:start;margin-top:2px}
-.nv a.t{font-weight:600}
+.nv .t{font-weight:600}
+.nv details.nvt{font-size:inherit}
+.nv details.nvt>summary{font-size:inherit;color:var(--mute)}
+.nv details.nvt>summary .t{color:var(--link);text-decoration:underline}
+.nv details.nvt>.list{margin:8px 0 4px}
 .nv .m{grid-column:2;font-size:13px;color:var(--mute)}
 .nv details{grid-column:2;font-size:14px}
 .nv details summary{cursor:pointer;color:var(--mute);font-size:13px}
@@ -168,7 +172,8 @@ const TX={
   lead_inicio:"Todas as ferramentas, skills e apps que os agentes usam na M&amp;R, organizados por área. Abra a árvore à esquerda com o <b>+</b> ou clique num nome para ver a página dele.",
   repos_tit:"Repositórios",ferramentas:"ferramentas",repositorios:"repositórios",no_errado:"no repositório errado",atualizado:"atualizado em",a_definir:"Estrutura a definir.",
   ver_novidades:n=>`Ver todas as novidades (${n})`,sem_commits:"Sem commits recentes.",mud_espelho:"Mudanças recentes no espelho",e_mais:n=>`… e mais ${n}`,sem_mud:"Sem mudanças.",legenda:"Legenda",
-  lead_nov:"Os últimos commits de cada repositório (últimos 90 dias, sem merges) e as mudanças registradas no espelho. Clique no título para abrir o commit no GitHub.",
+  lead_nov:"Os últimos commits de cada repositório (últimos 90 dias, sem merges) e as mudanças registradas no espelho. Clique no título para ver a página da ferramenta que mudou; se foram várias, abre a lista delas. O commit no GitHub fica no link ao lado do autor.",
+  nv_ferr:n=>`${n} ferramentas`,ver_commit:"commit",
   todos:"Todos",sem_periodo:"Sem commits no período.",hist_espelho:"Histórico do espelho",donos:"Donos",mesmos_dir:"(mesmos direitos)",regra_area:"Regra da área",
   para_onde:"Ambientes: para onde vai o pedido",ramos:"Ramos",nenhuma:"Nenhuma ferramenta ainda.",abrir_gh:"Abrir no GitHub",ultimo_commit:"último commit lido",nov_repo:"Novidades deste repositório",
   repo_de:(a,n)=>`Repositório de <b>${a}</b>. ${n} ${n===1?"ferramenta":"ferramentas"}.`,
@@ -190,7 +195,8 @@ const TX={
   lead_inicio:"Every tool, skill and app the agents use at M&amp;R, organized by area. Open the tree on the left with <b>+</b> or click a name to see its page.",
   repos_tit:"Repositories",ferramentas:"tools",repositorios:"repositories",no_errado:"in the wrong repository",atualizado:"updated on",a_definir:"Structure to be defined.",
   ver_novidades:n=>`See everything new (${n})`,sem_commits:"No recent commits.",mud_espelho:"Recent changes to the mirror",e_mais:n=>`… and ${n} more`,sem_mud:"No changes.",legenda:"Legend",
-  lead_nov:"The latest commits of each repository (last 90 days, no merges) and the changes recorded in the mirror. Click a title to open the commit on GitHub.",
+  lead_nov:"The latest commits of each repository (last 90 days, no merges) and the changes recorded in the mirror. Click a title to see the page of the tool that changed; if there were several, it opens their list. The GitHub commit is in the link next to the author.",
+  nv_ferr:n=>`${n} tools`,ver_commit:"commit",
   todos:"All",sem_periodo:"No commits in the period.",hist_espelho:"Mirror history",donos:"Owners",mesmos_dir:"(same rights)",regra_area:"Area rule",
   para_onde:"Environments: where a request goes",ramos:"Branches",nenhuma:"No tools yet.",abrir_gh:"Open on GitHub",ultimo_commit:"last commit read",nov_repo:"What's new in this repository",
   repo_de:(a,n)=>`Repository of <b>${a}</b>. ${n} ${n===1?"tool":"tools"}.`,
@@ -278,8 +284,13 @@ let modo=(()=>{try{return localStorage.getItem(MODO_K)||"ramo"}catch(x){return "
 let N={};
 function add(id,o){N[id]=Object.assign({id,filhos:[]},o);if(o.pai)N[o.pai].filhos.push(id);return N[id]}
 const NV=D.novidades||[]; let nvRepo="", rfiltro="";
-const nvRow=c=>`<div class="nv"><span class="rp" style="background:${corRepo(c.chave)}22">${e(c.repo)}</span><span><a class="t" href="${e(c.url)}" target="_blank" rel="noopener">${e(c.titulo)}</a></span>
-  <span class="m">${e(c.autor)} · <code>${e(c.hash)}</code></span>${c.corpo?`<details><summary>${tr("detalhes")}</summary><pre>${e(c.corpo)}</pre></details>`:""}</div>`;
+// novidade: o titulo leva a pagina da ferramenta; com varias, abre a lista delas; sem nenhuma, a pagina do repositorio
+const nvRow=c=>{const fs=(c.ferramentas||[]).map(x=>D.itens.find(i=>i.id===x)).filter(Boolean),t=e(c.titulo),temRepo=D.repos.some(r=>r.chave===c.chave);
+ const tit=fs.length===1?`<a class="t" href="#t-${slug(fs[0].id)}">${t}</a>`:
+  fs.length?`<details class="nvt"><summary><span class="t">${t}</span> <small>${tr("nv_ferr",fs.length)}</small></summary><div class="list">${fs.map(i=>toolRow("t-"+slug(i.id))).join("")}</div></details>`:
+  temRepo?`<a class="t" href="#p-${slug(c.chave)}">${t}</a>`:`<span class="t">${t}</span>`;
+ return `<div class="nv"><span class="rp" style="background:${corRepo(c.chave)}22">${e(c.repo)}</span><div>${tit}</div>
+  <span class="m">${fs.length===1?`${dot(stOf(fs[0]))}<a href="#t-${slug(fs[0].id)}">${e(fs[0].nome)}</a> · `:""}${e(c.autor)} · <a href="${e(c.url)}" target="_blank" rel="noopener">${tr("ver_commit")} <code>${e(c.hash)}</code></a></span>${c.corpo?`<details><summary>${tr("detalhes")}</summary><pre>${e(c.corpo)}</pre></details>`:""}</div>`};
 const ferr=(s,r,k)=>D.itens.filter(i=>noRamo(i,s.id+"/"+r.id)&&(!k||i.repo===k)).sort((x,y)=>x.nome.localeCompare(y.nome));
 function construir(){
  N={};
