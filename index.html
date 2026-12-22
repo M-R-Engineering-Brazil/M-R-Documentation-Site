@@ -116,6 +116,15 @@ h2.grp a{color:inherit}
 .opt input{accent-color:var(--g);width:16px;height:16px;margin:0;cursor:pointer}
 .opt[hidden]{display:none}
 .sh{color:var(--link);margin-left:6px;vertical-align:-2px;flex:none}
+.tbw{overflow-x:auto;margin:6px 0 4px}
+table.tb{border-collapse:collapse;font-size:14px;min-width:50%}
+table.tb th,table.tb td{border:1px solid var(--line);padding:5px 10px;text-align:left;vertical-align:top}
+table.tb th{background:var(--hover);font-weight:600}
+table.tb tr:nth-child(even) td{background:var(--side)}
+h3.tbt{font-size:16px;margin:18px 0 2px}
+.tbf{font-size:13px;color:var(--mute);margin:0 0 4px}
+ul.tbn{font-size:13px;color:var(--mute);margin:4px 0 8px;padding-left:20px}
+.tbx{font-size:11px;font-weight:600;padding:0 6px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin-left:6px;white-space:nowrap}
 .kick{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 2px}
 .resumo{font-size:16px;margin:0 0 6px;max-width:72ch}
 ul.tem{margin:6px 0 4px;padding-left:20px}ul.tem li{margin:3px 0}
@@ -184,6 +193,7 @@ const TX={
   inventario_inicial:"o inventário inicial",tema_claro:"Mudar para o modo claro",tema_escuro:"Mudar para o modo escuro",historico:"Histórico",de:"de",para:"para",
   ambiente:"Ambiente",ambientes:"Ambientes",o_que_tem:"O que tem neste repositório",por_ramo:"Ferramentas por ramo",tipos_t:"Tipos",
   resumo_t:"O que faz e para que serve",desc_repo:"Descrição no repositório",ferr_do:"Ferramenta do repositório",
+  tabelas_t:"Tabelas e regras",tabelas_lead:"A ferramenta usa estas tabelas. Para mudar um valor, edite o arquivo no repositório da ferramenta.",tabelas_arq:"Arquivo das tabelas",tabelas_tag:"tabelas",editar_gh:"Ver e editar no GitHub",
   ver_repo:"Mostrar o repositório",tambem_em:"Também em",compart:"Compartilhada: em mais de um ramo, ou de um repositório dividido entre ambientes",compart_ramo:"Compartilhada: está em mais de um ramo",compart_repo:r=>`Compartilhada: o repositório ${r} tem ferramentas em mais de um ambiente`,
   tipos:{}},
  en:{gate_p:"Type the access code you received.",gate_lb:"Access code",gate_btn:"Enter",menu:"Show the tree",logo:"Documentation · AI tools",
@@ -207,6 +217,7 @@ const TX={
   inventario_inicial:"the first inventory",tema_claro:"Switch to light mode",tema_escuro:"Switch to dark mode",historico:"History",de:"from",para:"to",
   ambiente:"Environment",ambientes:"Environments",o_que_tem:"What this repository holds",por_ramo:"Tools by branch",tipos_t:"Types",
   resumo_t:"What it does and what it is for",desc_repo:"Description in the repository",ferr_do:"Tool from the repository",
+  tabelas_t:"Tables and rules",tabelas_lead:"The tool uses these tables. To change a value, edit the file in the tool's repository.",tabelas_arq:"Tables file",tabelas_tag:"tables",editar_gh:"View and edit on GitHub",
   ver_repo:"Show the repository",tambem_em:"Also in",compart:"Shared: in more than one branch, or from a repository split across environments",compart_ramo:"Shared: it is in more than one branch",compart_repo:r=>`Shared: the repository ${r} has tools in more than one environment`,
   tipos:{"calculadora":"calculator","comando":"command","ferramenta":"tool","ferramenta MCP":"MCP tool","fluxo de trabalho":"workflow","referencia":"reference","regra iLogic":"iLogic rule","servidor MCP":"MCP server"}}
 };
@@ -341,7 +352,7 @@ const idsDe=id=>{const n=N[id];if(n.t==="tool")return [n.d.id];if(n.t==="repo"&&
 const count=id=>new Set(idsDe(id)).size;
 
 const open=new Set(["a-design"]); let q="", cur="inicio";
-function hit(n){if(!q)return true;if(n.t==="repo"&&n.titulo.toLowerCase().includes(q))return true;if(n.t==="tool"){const i=n.d;return (i.nome+" "+i.desc+" "+resumoDe(i)+" "+i.tipo+" "+i.nota+" "+repoOf(i.repo).repo).toLowerCase().includes(q)}
+function hit(n){if(!q)return true;if(n.t==="repo"&&n.titulo.toLowerCase().includes(q))return true;if(n.t==="tool"){const i=n.d;return (i.nome+" "+i.desc+" "+resumoDe(i)+" "+((i.tabelas&&i.tabelas.tabelas)||[]).map(x=>x.titulo+" "+(x.titulo_en||"")).join(" ")+" "+i.tipo+" "+i.nota+" "+repoOf(i.repo).repo).toLowerCase().includes(q)}
  return n.titulo.toLowerCase().includes(q)||n.filhos.some(c=>hit(N[c]))}
 function li(id){const n=N[id]; if(!hit(n))return "";
  const isOpen=q?true:open.has(id); const kids=isOpen?n.filhos.map(li).join(""):"";
@@ -356,7 +367,14 @@ function drawTree(){document.getElementById("tree").innerHTML=tops.map(li).join(
 
 const crumb=id=>{const p=[];let n=N[id];while(n){p.unshift(n);n=n.pai?N[n.pai]:(n.paiPagina?N[n.paiPagina]:null)}
  return `<div class="crumb"><a href="#inicio">${tr("inicio")}</a>${p.filter(x=>x.id!=="inicio").map(x=>` › <a href="#${x.id}">${e(x.titulo)}</a>`).join("")}</div>`};
-const toolRow=(tid,comRepo)=>{const i=itemOf(tid),href="t-"+slug(i.id);return `<div class="li"><span>${dot(stOf(i))}<a href="#${href}">${e(i.nome)}</a>${sh(i)}${comRepo?tagRepo(i.repo):""} <small class="empty">${e(tipo(i.tipo))}</small>${i.mover_para?` <span class="mv">➜ ${e(i.mover_para)}</span>`:""}</span><span class="st">${e(stName(stOf(i)))}</span><p>${e(resumoDe(i))}</p></div>`};
+const toolRow=(tid,comRepo)=>{const i=itemOf(tid),href="t-"+slug(i.id);return `<div class="li"><span>${dot(stOf(i))}<a href="#${href}">${e(i.nome)}</a>${sh(i)}${i.tabelas&&i.tabelas.tabelas&&i.tabelas.tabelas.length?`<span class="tbx">▦ ${tr("tabelas_tag")}</span>`:""}${comRepo?tagRepo(i.repo):""} <small class="empty">${e(tipo(i.tipo))}</small>${i.mover_para?` <span class="mv">➜ ${e(i.mover_para)}</span>`:""}</span><span class="st">${e(stName(stOf(i)))}</span><p>${e(resumoDe(i))}</p></div>`};
+const secTabelas=T=>{const en=LANG==="en",col=x=>(en&&x.colunas_en)||x.colunas||[],nt=x=>(en&&x.notas_en)||x.notas||[];
+ return `<h2>${tr("tabelas_t")}${L(T,"titulo")?`: ${e(L(T,"titulo"))}`:""}</h2><p class="tbf">${tr("tabelas_lead")}</p>
+ ${T.erro?`<div class="box">${e(T.erro)}</div>`:""}
+ ${(T.tabelas||[]).map(x=>`<h3 class="tbt">${e(L(x,"titulo"))}</h3>${L(x,"fonte")?`<p class="tbf">${e(L(x,"fonte"))}</p>`:""}
+  <div class="tbw"><table class="tb"><thead><tr>${col(x).map(c=>`<th>${e(c)}</th>`).join("")}</tr></thead><tbody>${(x.linhas||[]).map(r=>`<tr>${r.map(v=>`<td>${String(v)===""?"—":e(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  ${nt(x).length?`<ul class="tbn">${nt(x).map(n=>`<li>${e(n)}</li>`).join("")}</ul>`:""}`).join("")}
+ <p>${tr("tabelas_arq")}: <code>${e(T.arquivo)}</code>${T.url?` · <a href="${e(T.url)}" target="_blank" rel="noopener">${tr("editar_gh")}</a>`:""}</p>`};
 const legend=()=>`<div class="legend">${Object.keys(ST).concat(["sem-ramo"]).map(k=>`<span>${dot(k)}${e(stName(k))}</span>`).join("")}<span><span class="mv">➜</span> ${tr("repo_errado")}</span><span>${ICO_SH} ${tr("compart")}</span></div>`;
 const histOf=id=>D.historico.flatMap(h=>h.mudancas.filter(c=>c.id===id).map(c=>Object.assign({},c,{data:h.data,quando:h.quando,autor:h.autor})));
 const labs={"+":"entrou","-":"saiu","ramo":"mudou_ramo","status":"mudou_status"};const lab=new Proxy({},{get:(o,k)=>tr(labs[k])});
@@ -417,6 +435,7 @@ const P={
   <div class="chips"><span class="chip">${e(tipo(i.tipo))}</span><span class="chip">${dot(stOf(i))}${e(stName(stOf(i)))}</span><a class="chip" href="#p-${slug(i.repo)}">${tagRepo(i.repo,true)}</a></div>
   ${i.mover_para?`<div class="box">${tr("vai_box",e(i.mover_para))}</div>`:""}
   ${L(i,"resumo")?`<h2>${tr("resumo_t")}</h2><p class="resumo">${e(L(i,"resumo"))}</p><h2>${tr("desc_repo")}</h2>`:`<h2>${tr("o_que_faz")}</h2>`}<p>${e(i.desc)||`<span class="empty">${tr("sem_desc")}</span>`}</p>
+  ${i.tabelas?secTabelas(i.tabelas):""}
   ${i.nota?`<h2>${tr("onde_usada")}</h2><p>${e(i.nota)}</p>`:""}
   <h2>${tr("detalhes")}</h2><dl><dt>${tr("status")}</dt><dd>${e(stName(stOf(i)))}${ST[i.status]&&i.ramo?` — ${e(L(ST[i.status],"nota"))}`:""}</dd>
   <dt>${tr("repositorio")}</dt><dd><a href="#p-${slug(i.repo)}">${e(r.repo)}</a> · <a href="${e(r.url)}" target="_blank" rel="noopener">GitHub</a></dd>
